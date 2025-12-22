@@ -1,16 +1,18 @@
----
-version: 3
+version: 2
+
 updates:
-  - package-ecosystem: "npm" 
-    directory: "/javascript"          
+  - package-ecosystem: "npm"
+    directory: "/javascript"
     schedule:
-      interval: "daily"     
-    open-pull-requests-limit: 3 # Only limits version updates
+      interval: "daily"
+
+    open-pull-requests-limit: 3
+
     groups:
       all-dependencies:
         patterns:
           - "*"
-      security-group:
-        applies-to: security-updates
-        patterns: ["*"]
-
+        update-types:
+          - "minor"
+          - "patch"
+          - "major"
