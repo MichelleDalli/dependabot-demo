@@ -5,12 +5,12 @@ updates:
     directory: "/javascript"          
     schedule:
       interval: "daily"     
+    open-pull-requests-limit: 3 # Only limits version updates
     groups:
       all-dependencies:
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"
-          - "major"
+      security-group:
+        applies-to: security-updates
+        patterns: ["*"]
 
